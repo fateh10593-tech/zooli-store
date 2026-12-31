@@ -46,6 +46,14 @@ h1,h2,#packs b{color:var(--gold)}
 #packs button::before{content:"UC";display:grid;place-items:center;width:48px;height:54px;margin:0 auto 6px;clip-path:polygon(50% 0,100% 18%,94% 72%,50% 100%,6% 72%,0 18%);background:linear-gradient(135deg,#fff0b8,#e9b83e,#a87716);color:#17181c;font-weight:700}
 .send,#pay button{background:linear-gradient(135deg,#ffe28a,#d9a32a);border-color:#e9b83e;color:#17181c}
 #pay{border:1px solid var(--gold)}
+/* صفوف الباقات */
+#packs{grid-template-columns:1fr;gap:12px}
+#packs button{display:grid;grid-template-columns:52px 1fr 24px;column-gap:14px;align-items:center;text-align:right;padding:16px 14px;border-radius:16px;font-weight:700;font-size:18px;color:var(--ink)}
+#packs button::before{grid-row:span 2;margin:0}
+#packs b{grid-column:2;font-size:24px;color:var(--ink)}
+#packs button::after{content:"";grid-column:3;grid-row:1/span 2;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold)}
+#packs button.on::after{content:"✓";display:grid;place-items:center;background:var(--gold);color:#17181c}
+#packs button.on{box-shadow:0 0 0 2px var(--gold),0 0 18px #e9b83e66}
 </style>
 </head>
 <body>
@@ -101,7 +109,7 @@ fetch(API).then(r => r.json()).then(d => {
   d.packages.forEach(p => {
     const b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = `<b>${p.uc} شدة</b>${p.price.toLocaleString("en")} جنيه`;
+    b.innerHTML = `<b>${p.uc} شدة</b><span style="grid-column:2;color:var(--gold)">${p.price.toLocaleString("en")} جنيه</span>`;
     b.onclick = () => {
       chosen = p;
       [...$("packs").children].forEach(c => c.classList.toggle("on", c === b));
