@@ -109,7 +109,9 @@ fetch(API).then(r => r.json()).then(d => {
   d.packages.forEach(p => {
     const b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = `<b>${p.uc} شدة</b><span style="grid-column:2;color:var(--gold)">${p.price.toLocaleString("en")} جنيه</span>`;
+    const bonus = { 325: 25, 660: 60, 1800: 300, 3850: 850, 8100: 2100 }[p.uc] || 0;
+    const label = bonus ? `<bdi dir="ltr">${p.uc - bonus} + ${bonus}</bdi>` : p.uc;
+    b.innerHTML = `<b>${label} شدة</b><span style="grid-column:2;color:var(--gold)">${p.price.toLocaleString("en")} جنيه</span>`;
     b.onclick = () => {
       chosen = p;
       [...$("packs").children].forEach(c => c.classList.toggle("on", c === b));
